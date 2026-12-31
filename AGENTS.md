@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Single-page site: every section lives in `src/routes/index.tsx` and scrolls by `#id`; add no other content routes. Why: the brief forbids separate pages.
+- Frontend only: no server functions, database or payment code; bag, wishlist and forms are in-memory demo state (`src/store/shop.tsx`). Why: the brief is frontend-only.
+- Catalogue filters live in the URL search params of `/` via `src/components/modena/use-filters.ts`. Why: shareable, reload-safe filtered views.
+- Sample content (products, looks, contact details, reviews, size chart) lives in `src/data/modena.ts`; components never hard-code it. Why: one place to replace samples with real data.
+- Colours come from the brand tokens in `src/styles.css`; scroll animation uses the `Reveal` component and the `enter-*` utilities, with no animation library. Why: one motion language, small bundle.
+- Photos are CDN asset pointers in `src/assets/*.asset.json`, served as WebP. Why: keeps binaries out of the repo.
